@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="5.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee                              https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd">
+    <display-name>Smart Parking Finder</display-name>
+    <servlet>
+        <servlet-name>ParkingSlotServlet</servlet-name>
+        <servlet-class>servlets.ParkingSlotServletttt</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ParkingSlotServlet</servlet-name>
+        <url-pattern>/getSlots</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>SlotStatusServlet</servlet-name>
+        <servlet-class>servlets.SlotStatusServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SlotStatusServlet</servlet-name>
+        <url-pattern>/SlotStatusServlet</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>ReservationServlet</servlet-name>
+        <servlet-class>servlets.ReservationServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ReservationServlet</servlet-name>
+        <url-pattern>/reserveSlot</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>CancelReservationServlet</servlet-name>
+        <servlet-class>servlets.CancelReservationServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CancelReservationServlet</servlet-name>
+        <url-pattern>/cancelReservation</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>CheckInServlet</servlet-name>
+        <servlet-class>servlets.CheckInServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CheckInServlet</servlet-name>
+        <url-pattern>/checkIn</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>GetMyReservationsServlet</servlet-name>
+        <servlet-class>servlets.GetMyReservationsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>GetMyReservationsServlet</servlet-name>
+        <url-pattern>/getMyReservations</url-pattern>
+    </servlet-mapping>
+    <welcome-file-list>
+        <welcome-file>index1.html</welcome-file>
+    </welcome-file-list>
+</web-app>

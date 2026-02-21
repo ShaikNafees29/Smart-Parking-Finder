@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reserve Slot</title>
+    <link rel="stylesheet" href="CSS/reservation.css">
+</head>
+<body>
+    <h1>Reserve Parking Slot</h1>
+
+    <div class="reservation-container">
+        <!-- Show selected slot -->
+        <div id="slot-info" class="slot free">
+            <div>
+                Slot Selected: 
+                <strong>
+                    
+                    <script>
+                        document.write(new URLSearchParams(window.location.search).get("slot"));
+                    </script>
+                </strong>
+            </div>
+            <div class="status-text">Status: free</div>
+        </div>
+
+        
+        <form action="reserveSlot" method="post" class="driver-form">
+           
+            <input type="hidden" name="slot" id="slot-input" value="">
+
+            <label for="driver-name">Driver Name</label>
+            <input type="text" id="driver-name" name="driver_name" required>
+
+            <label for="driver-license">License Number</label>
+            <input type="text" id="driver-license" name="driver_license" required>
+
+            <label for="driver-phone">Phone Number</label>
+            <input type="tel" id="driver-phone" name="driver_phone" required>
+
+            <button type="submit">Confirm Reservation</button>
+        </form>
+    </div>
+    <script>
+    const selectedSlot = new URLSearchParams(window.location.search).get("slot");
+    document.getElementById("slot-info").querySelector("strong").innerText = selectedSlot;
+    document.getElementById("slot-input").value = selectedSlot;
+</script>
+</body>
+</html>

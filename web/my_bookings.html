@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="CSS/index_sty.css">
+</head>
+<body>
+    <h1>My Bookings</h1>
+    <div id="bookings-list"></div>
+    <script>
+    
+    const driverId = prompt("Enter your Driver lisence :");
+ loadBookings();
+ 
+    function loadBookings() {
+        fetch(`getMyReservations?driver_id=${encodeURIComponent(driverId)}`)
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('bookings-list');
+                container.innerHTML = '';
+//                if (data.length === 0) {
+//                    container.innerHTML = '<p>No reservations found. </p>' ;
+//                    return;
+//                }
+                data.forEach(res => {
+                    let actions = '';
+                    if (res.status === 'reserved') {
+                        const reserved=new Date(res.reserved_at);
+                        const expiry= new Date(reserved.getTime()+ 5 * 60 * 1000);
+                        const present = new Date();
+                        
+                        if (present <= expiry ) {
+                            actions += `<button onclick="cancelReservation(${res.driver_id})">Cancel</button> `;
+                        }
+                        actions += `<button onclick="checkIn(${res.driver_id})">Check In</button>`;
+                    }
+                    container.innerHTML += `
+                        <div class="booking-card">
+                            <b>Slot:</b> ${res.slot_code} (${res.block})<br>
+                            <b>Status:</b> ${res.status}<br>
+                            <b>Reserved At:</b> ${res.reserved_at}<br>
+                            <b>Expires At:</b> ${res.expires_at}<br>
+                            ${actions}
+                        </div><hr>
+                    `;
+                });
+            });
+    }
+
+    function cancelReservation(reservationId) {
+    fetch('cancelReservation', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `reservation_id=${reservationId}`
+    })
+    .then(response => response.json())
+    .then(result => {
+        alert(result.message);
+        if(result.success) {
+            window.location.href = "index1.html";
+        } else {
+            loadBookings();
+        }
+    });
+}
+
+    function checkIn(reservationId) {
+    fetch('checkIn', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `reservation_id=${reservationId}`
+    })
+    .then(response => response.json())
+    .then(result => {
+        alert(result.message);
+        if(result.success) {
+            window.location.href = "index1.html";
+        } else {
+            loadBookings();
+        }
+    });
+}
+
+    </script>
+</body>
+</html>
